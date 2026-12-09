@@ -38,6 +38,20 @@ $items = @(
     @{Name="VLC";                  Type="winget"; ID="VideoLAN.VLC"; Match="VLC media player*"}
     @{Name="Git";                  Type="winget"; ID="Git.Git"; Match="Git"}
     @{Name="PowerToys";            Type="winget"; ID="Microsoft.PowerToys"; Match="PowerToys*"}
+    @{Name="calibre";              Type="winget"; ID="calibre.calibre"; Match="calibre*"}
+    @{Name="CapCut";               Type="winget"; ID="ByteDance.CapCut"; Match="CapCut*"}
+    @{Name="Docker Desktop";       Type="winget"; ID="Docker.DockerDesktop"; Match="Docker Desktop*"}
+    @{Name="GitHub CLI";           Type="winget"; ID="GitHub.cli"; Match="GitHub CLI*"}
+    @{Name="Kimi";                 Type="winget"; ID="MoonshotAI.Kimi"; Match="Kimi*"}
+    @{Name="Node.js";              Type="winget"; ID="OpenJS.NodeJS.LTS"; Match="Node.js*"}
+    @{Name="Obsidian";             Type="winget"; ID="Obsidian.Obsidian"; Match="Obsidian*"}
+    @{Name="OpenCode";             Type="winget"; ID="Anomaly.OpenCode.Desktop"; Match="OpenCode*"}
+    @{Name="Python 3.13";          Type="winget"; ID="Python.Python.3.13"; Match="Python 3.13*"}
+    @{Name="Rustup";               Type="winget"; ID="Rustlang.Rustup"; Match="Rustup*"}
+    @{Name="SharpKeys";            Type="winget"; ID="RandyRants.SharpKeys"; Match="SharpKeys*"}
+    @{Name="TranslucentTB";        Type="winget"; ID="CharlesMilette.TranslucentTB"; Match="TranslucentTB*"}
+    @{Name="Ubisoft Connect";      Type="winget"; ID="Ubisoft.Connect"; Match="Ubisoft Connect*"}
+    @{Name="uv";                   Type="winget"; ID="astral-sh.uv"; Match="uv"}
     @{Name="ChatGPT";              Type="store";  ID="9PLM9XGG6VKS"}
     @{Name="Xbox App";             Type="store";  ID="9MV0B5HZVK9Z"; Appx="Microsoft.GamingApp"}
     @{Name="Xbox Gaming Services"; Type="store";  ID="9MWPM2CQNLHN"; Appx="Microsoft.GamingServices"}
