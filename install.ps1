@@ -18,49 +18,42 @@ if ($isAdmin) {
     Write-Host "WARNING: running as admin. Spotify's installer will fail. Re-run in a normal window." -ForegroundColor Yellow
 }
 
-# ---------- app list: biggest install first ----------
-# Sizes are the installed footprint measured on this PC (Dec 2026), not download size.
-# Keep Spicetify after Spotify.
+# ---------- app list (order matters: Spicetify after Spotify) ----------
 # Type: winget | store | github
 $items = @(
-    @{Name="Docker Desktop";       Type="winget"; ID="Docker.DockerDesktop"; Match="Docker Desktop*"}   # 3.3 GB
-    @{Name="CapCut";               Type="winget"; ID="ByteDance.CapCut"; Match="CapCut*"}   # 2.8 GB
-    @{Name="Steam";                Type="winget"; ID="Valve.Steam"; Match="Steam"}   # 1.8 GB
-    @{Name="Bloxstrap";            Type="winget"; ID="pizzaboxer.Bloxstrap"; Match="Bloxstrap*"}   # 1.2 GB, downloads Roblox itself on first launch
-    @{Name="Obsidian";             Type="winget"; ID="Obsidian.Obsidian"; Match="Obsidian*"}   # 1.1 GB
-    @{Name="Razer Synapse";        Type="winget"; ID="RazerInc.RazerInstaller.Synapse4"; Match="Razer Synapse*"}   # 1.1 GB
-    @{Name="Visual Studio Code";   Type="winget"; ID="Microsoft.VisualStudioCode"; Match="Microsoft Visual Studio Code*"}   # 1.0 GB
-    @{Name="Kimi";                 Type="winget"; ID="MoonshotAI.Kimi"; Match="Kimi*"}   # 1.0 GB
-    @{Name="OpenCode";             Type="winget"; ID="Anomaly.OpenCode.Desktop"; Match="OpenCode*"}   # 859 MB
-    @{Name="Claude";               Type="winget"; ID="Anthropic.Claude"; Match="Claude*"}   # 764 MB
-    @{Name="Thorium";              Type="winget"; ID="Alex313031.Thorium"; Match="Thorium*"}   # 758 MB
-    @{Name="PowerToys";            Type="winget"; ID="Microsoft.PowerToys"; Match="PowerToys*"}   # 727 MB
-    @{Name="Epic Games Launcher";  Type="winget"; ID="EpicGames.EpicGamesLauncher"; Match="Epic Games Launcher*"}   # 692 MB
-    @{Name="calibre";              Type="winget"; ID="calibre.calibre"; Match="calibre*"}   # 669 MB
-    @{Name="Spotify";              Type="winget"; ID="Spotify.Spotify"; Match="Spotify*"}   # 487 MB
-    @{Name="OBS Studio";           Type="winget"; ID="OBSProject.OBSStudio"; Match="OBS Studio*"}   # 466 MB
-    @{Name="Ubisoft Connect";      Type="winget"; ID="Ubisoft.Connect"; Match="Ubisoft Connect*"}   # 460 MB
-    @{Name="Xbox App";             Type="store";  ID="9MV0B5HZVK9Z"; Appx="Microsoft.GamingApp"}   # 357 MB
-    @{Name="Firefox";              Type="winget"; ID="Mozilla.Firefox"; Match="Mozilla Firefox*"}   # 356 MB
-    @{Name="ChatGPT";              Type="store";  ID="9PLM9XGG6VKS"}   # 349 MB
-    @{Name="Git";                  Type="winget"; ID="Git.Git"; Match="Git"}   # 342 MB
-    @{Name="Xbox Gaming Services"; Type="store";  ID="9MWPM2CQNLHN"; Appx="Microsoft.GamingServices"}   # 241 MB
-    @{Name="VLC";                  Type="winget"; ID="VideoLAN.VLC"; Match="VLC media player*"}   # 192 MB
-    @{Name="Python 3.13";          Type="winget"; ID="Python.Python.3.13"; Match="Python 3.13*"}   # 168 MB
-    @{Name="gravecord";            Type="github"; Repo="LoreanXavier/gravecord"; Release="nightly"; Asset="gravecord-setup.exe"; Args="--silent"; Match="*gravecord*"; Folders=@("$env:LOCALAPPDATA\Programs\gravecord")}   # 144 MB
-    @{Name="Node.js";              Type="winget"; ID="OpenJS.NodeJS.LTS"; Match="Node.js*"}   # 111 MB
-    @{Name="Modrinth";             Type="winget"; ID="Modrinth.ModrinthApp"; Match="Modrinth*"}   # 53 MB
-    @{Name="GitHub CLI";           Type="winget"; ID="GitHub.cli"; Match="GitHub CLI*"}   # 40 MB
-    @{Name="Xbox Game Bar";        Type="store";  ID="9NZKPSTSNW4P"; Appx="Microsoft.XboxGamingOverlay"}   # 34 MB
-    @{Name="uv";                   Type="winget"; ID="astral-sh.uv"; Match="uv"}   # 32 MB
-    @{Name="Parsec";               Type="winget"; ID="Parsec.Parsec"; Match="Parsec*"}   # 27 MB
-    @{Name="Spicetify";            Type="winget"; ID="Spicetify.Spicetify"; Exe="$env:LOCALAPPDATA\spicetify\spicetify.exe"; Cmd="spicetify"}   # 25 MB
-    @{Name="MultiAlt";             Type="github"; Repo="luanmacea/MultiAlt"; Asset="*.msi"; Match="*MultiAlt*"; Folders=@("$env:LOCALAPPDATA\MultiAlt","$env:LOCALAPPDATA\Programs\MultiAlt","$env:ProgramFiles\MultiAlt")}   # 19 MB
-    @{Name="Rustup";               Type="winget"; ID="Rustlang.Rustup"; Match="Rustup*"}   # 15 MB before toolchains
-    @{Name="7-Zip";                Type="winget"; ID="7zip.7zip"; Match="7-Zip*"}   # 5.6 MB
-    @{Name="TranslucentTB";        Type="winget"; ID="CharlesMilette.TranslucentTB"; Match="TranslucentTB*"}   # 3.6 MB
-    @{Name="OP Auto Clicker";      Type="store";  ID="9N621DM2LVHQ"}   # 1.3 MB
-    @{Name="SharpKeys";            Type="winget"; ID="RandyRants.SharpKeys"; Match="SharpKeys*"}   # 0.1 MB
+    @{Name="7-Zip";                Type="winget"; ID="7zip.7zip"; Match="7-Zip*"}
+    @{Name="Bloxstrap";            Type="winget"; ID="pizzaboxer.Bloxstrap"; Match="Bloxstrap*"}   # Bloxstrap downloads Roblox itself on first launch
+    @{Name="Epic Games Launcher";  Type="winget"; ID="EpicGames.EpicGamesLauncher"; Match="Epic Games Launcher*"}
+    @{Name="Firefox";              Type="winget"; ID="Mozilla.Firefox"; Match="Mozilla Firefox*"}
+    @{Name="Git";                  Type="winget"; ID="Git.Git"; Match="Git"}
+    @{Name="GitHub CLI";           Type="winget"; ID="GitHub.cli"; Match="GitHub CLI*"}
+    @{Name="Modrinth";             Type="winget"; ID="Modrinth.ModrinthApp"; Match="Modrinth*"}
+    @{Name="Node.js";              Type="winget"; ID="OpenJS.NodeJS.LTS"; Match="Node.js*"}
+    @{Name="OBS Studio";           Type="winget"; ID="OBSProject.OBSStudio"; Match="OBS Studio*"}
+    @{Name="Obsidian";             Type="winget"; ID="Obsidian.Obsidian"; Match="Obsidian*"}
+    @{Name="OpenCode";             Type="winget"; ID="Anomaly.OpenCode.Desktop"; Match="OpenCode*"}
+    @{Name="Parsec";               Type="winget"; ID="Parsec.Parsec"; Match="Parsec*"}
+    @{Name="PowerToys";            Type="winget"; ID="Microsoft.PowerToys"; Match="PowerToys*"}
+    @{Name="Python 3.13";          Type="winget"; ID="Python.Python.3.13"; Match="Python 3.13*"}
+    @{Name="Razer Synapse";        Type="winget"; ID="RazerInc.RazerInstaller.Synapse4"; Match="Razer Synapse*"}
+    @{Name="Rustup";               Type="winget"; ID="Rustlang.Rustup"; Match="Rustup*"}
+    @{Name="SharpKeys";            Type="winget"; ID="RandyRants.SharpKeys"; Match="SharpKeys*"}
+    @{Name="Spotify";              Type="winget"; ID="Spotify.Spotify"; Match="Spotify*"}
+    @{Name="Spicetify";            Type="winget"; ID="Spicetify.Spicetify"; Exe="$env:LOCALAPPDATA\spicetify\spicetify.exe"; Cmd="spicetify"}
+    @{Name="Steam";                Type="winget"; ID="Valve.Steam"; Match="Steam"}
+    @{Name="Thorium";              Type="winget"; ID="Alex313031.Thorium"; Match="Thorium*"}
+    @{Name="TranslucentTB";        Type="winget"; ID="CharlesMilette.TranslucentTB"; Match="TranslucentTB*"}
+    @{Name="Ubisoft Connect";      Type="winget"; ID="Ubisoft.Connect"; Match="Ubisoft Connect*"}
+    @{Name="uv";                   Type="winget"; ID="astral-sh.uv"; Match="uv"}
+    @{Name="Visual Studio Code";   Type="winget"; ID="Microsoft.VisualStudioCode"; Match="Microsoft Visual Studio Code*"}
+    @{Name="VLC";                  Type="winget"; ID="VideoLAN.VLC"; Match="VLC media player*"}
+    @{Name="OP Auto Clicker";      Type="store";  ID="9N621DM2LVHQ"}
+    @{Name="Xbox App";             Type="store";  ID="9MV0B5HZVK9Z"; Appx="Microsoft.GamingApp"}
+    @{Name="Xbox Gaming Services"; Type="store";  ID="9MWPM2CQNLHN"; Appx="Microsoft.GamingServices"}
+    @{Name="Xbox Game Bar";        Type="store";  ID="9NZKPSTSNW4P"; Appx="Microsoft.XboxGamingOverlay"}
+    @{Name="gravecord";            Type="github"; Repo="LoreanXavier/gravecord"; Release="nightly"; Asset="gravecord-setup.exe"; Args="--silent"; Match="*gravecord*"; Folders=@("$env:LOCALAPPDATA\Programs\gravecord")}
+    @{Name="MultiAlt";             Type="github"; Repo="luanmacea/MultiAlt"; Asset="*.msi"; Match="*MultiAlt*"; Folders=@("$env:LOCALAPPDATA\MultiAlt","$env:LOCALAPPDATA\Programs\MultiAlt","$env:ProgramFiles\MultiAlt")}
+    @{Name="Shelf";                Type="github"; Repo="ArcherieYT/shelf"; Asset="Shelf-Setup.exe"; Args="/S"; Match="*Shelf*"; Folders=@("$env:LOCALAPPDATA\Shelf")}
 )
 
 $success = @(); $already = @(); $failed = @(); $skipped = @(); $notes = @()
