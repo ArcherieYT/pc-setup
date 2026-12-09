@@ -185,10 +185,15 @@ function Invoke-SpicetifySetup {
     Get-Process Spotify -ErrorAction SilentlyContinue | Stop-Process -Force
     Start-Sleep -Seconds 2
 
-    Write-Host "  Running spicetify backup apply..."
-    & $sp backup apply
+    Write-Host "  Running spicetify apply..."
+    & $sp apply
+    if ($LASTEXITCODE -ne 0) {
+        # No backup yet (first install): apply can't run until Spotify has been backed up once
+        Write-Host "  No backup yet, running spicetify backup..."
+        & $sp backup apply
+    }
     if ($LASTEXITCODE -eq 0) { Write-Host "  SUCCESS: Spicetify applied" -ForegroundColor Green; $script:success += "Spicetify applied to Spotify" }
-    else { Write-Host "  Spicetify apply failed (code $LASTEXITCODE)" -ForegroundColor Red; $script:failed += "Spicetify apply"; $script:notes += "Spicetify: 'backup apply' failed. Open Spotify, log in once, then run: spicetify backup apply" }
+    else { Write-Host "  Spicetify apply failed (code $LASTEXITCODE)" -ForegroundColor Red; $script:failed += "Spicetify apply"; $script:notes += "Spicetify: Spotify has probably updated and wiped the patch. Run 'spicetify restore' then run this script again." }
 }
 
 # ---------- main loop ----------
@@ -210,8 +215,8 @@ foreach ($item in $items) {
         if ($item.Type -eq "github") { Install-GitHub $item } else { Install-Winget $item }
     }
 
-    # Spicetify wasn't there: open Spotify once, then run backup apply
-    if ($item.Name -eq "Spicetify" -and $justInstalled) { Invoke-SpicetifySetup }
+    # Spicetify: set up on first install, or re-apply if a Spotify update wiped the patch
+    if ($item.Name -eq "Spicetify" -and ($justInstalled -or -not (Test-Path "$env:APPDATA\Spotify\Apps\xpui"))) { Invoke-SpicetifySetup }
 }
 Write-Progress -Activity "Installing apps" -Completed
 
