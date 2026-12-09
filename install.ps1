@@ -22,7 +22,6 @@ if ($isAdmin) {
 # Type: winget | store | github
 $items = @(
     @{Name="7-Zip";                Type="winget"; ID="7zip.7zip"; Match="7-Zip*"}
-    @{Name="Bloxstrap";            Type="winget"; ID="pizzaboxer.Bloxstrap"; Match="Bloxstrap*"}   # Bloxstrap downloads Roblox itself on first launch
     @{Name="Epic Games Launcher";  Type="winget"; ID="EpicGames.EpicGamesLauncher"; Match="Epic Games Launcher*"}
     @{Name="Firefox";              Type="winget"; ID="Mozilla.Firefox"; Match="Mozilla Firefox*"}
     @{Name="Git";                  Type="winget"; ID="Git.Git"; Match="Git"}
@@ -166,7 +165,7 @@ function Open-InThorium($url) {
     else { Start-Process $url }
 }
 
-# ---------- Spicetify / Bloxstrap helpers ----------
+# ---------- Spicetify helpers ----------
 function Invoke-SpicetifySetup {
     # Refresh PATH so a fresh spicetify install is found in this session
     $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
@@ -259,14 +258,6 @@ Write-Host "`nID not found (check with 'winget search'):" -ForegroundColor Magen
 
 Write-Host "`nManual steps:" -ForegroundColor Yellow
 $notes | ForEach-Object { Write-Host " * $_" }
-# ---------- launch Bloxstrap (it downloads Roblox on first run) ----------
-$blox = "$env:LOCALAPPDATA\Bloxstrap\Bloxstrap.exe"
-if (Test-Path $blox) {
-    Write-Host "`nLaunching Bloxstrap..." -ForegroundColor Cyan
-    Start-Process $blox
-} else {
-    Write-Host "`nCouldn't find Bloxstrap at $blox, open it from the Start menu." -ForegroundColor DarkYellow
-}
 
 if ($failed.Count -gt 0 -or $skipped.Count -gt 0) {
     Read-Host "`nSomething needs a look (see above). Press Enter to close"
