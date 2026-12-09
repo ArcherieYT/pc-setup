@@ -44,7 +44,7 @@ $items = @(
     @{Name="Xbox Game Bar";        Type="store";  ID="9NZKPSTSNW4P"; Appx="Microsoft.XboxGamingOverlay"}
     @{Name="OP Auto Clicker";      Type="store";  ID="9N621DM2LVHQ"}
     @{Name="MultiAlt";             Type="github"; Repo="luanmacea/MultiAlt"; Asset="*.msi"; Match="*MultiAlt*"; Folders=@("$env:LOCALAPPDATA\MultiAlt","$env:LOCALAPPDATA\Programs\MultiAlt","$env:ProgramFiles\MultiAlt")}
-    @{Name="Yapfast";              Type="github"; Repo="yapfast/yapfast"; Asset="*windows-x64-setup.exe"; Args="/S"; Match="*Yapfast*"; Folders=@("$env:LOCALAPPDATA\Yapfast","$env:LOCALAPPDATA\Programs\Yapfast","$env:ProgramFiles\Yapfast")}
+    @{Name="gravecord";            Type="github"; Repo="LoreanXavier/gravecord"; Release="nightly"; Asset="gravecord-setup.exe"; Args="--silent"; Match="*gravecord*"; Folders=@("$env:LOCALAPPDATA\Programs\gravecord")}
 )
 
 $success = @(); $already = @(); $failed = @(); $skipped = @(); $notes = @()
@@ -108,7 +108,7 @@ function Install-Winget($item) {
 
 function Install-GitHub($item) {
     try {
-        $rel = Invoke-RestMethod "https://api.github.com/repos/$($item.Repo)/releases/latest" -Headers @{ "User-Agent" = "pc-installer" }
+        $rel = Invoke-RestMethod "https://api.github.com/repos/$($item.Repo)/releases/$(if ($item.Release) { "tags/$($item.Release)" } else { "latest" })" -Headers @{ "User-Agent" = "pc-installer" }
         $asset = $rel.assets | Where-Object { $_.name -like $item.Asset } | Select-Object -First 1
         if (-not $asset) { throw "No asset matching $($item.Asset) in $($rel.tag_name)" }
 
