@@ -18,15 +18,15 @@ if ($isAdmin) {
     Write-Host "WARNING: running as admin. Spotify's installer will fail. Re-run in a normal window." -ForegroundColor Yellow
 }
 
-# ---------- app list (order matters: Spicetify after Spotify) ----------
+# ---------- app list (order matters: GitHub CLI before Archie Launcher, Spicetify after Spotify) ----------
 # Type: winget | store | github | github-private
 $items = @(
     @{Name="7-Zip";                Type="winget"; ID="7zip.7zip"; Match="7-Zip*"}
-    @{Name="Archie Launcher";      Type="github-private"; Repo="ArcherieYT/Archie_Launcher"; Asset="ArchieLauncher-Setup.exe"; Args="--silent"; Match="*Archie Launcher*"; Exe="$env:LOCALAPPDATA\Programs\ArchieLauncher\archie-launcher.exe"}
     @{Name="Epic Games Launcher";  Type="winget"; ID="EpicGames.EpicGamesLauncher"; Match="Epic Games Launcher*"}
     @{Name="Firefox";              Type="winget"; ID="Mozilla.Firefox"; Match="Mozilla Firefox*"}
     @{Name="Git";                  Type="winget"; ID="Git.Git"; Match="Git"}
     @{Name="GitHub CLI";           Type="winget"; ID="GitHub.cli"; Match="GitHub CLI*"}
+    @{Name="Archie Launcher";      Type="github-private"; Repo="ArcherieYT/Archie_Launcher"; Asset="ArchieLauncher-Setup.exe"; Args="--silent"; Match="*Archie Launcher*"; Exe="$env:LOCALAPPDATA\Programs\ArchieLauncher\archie-launcher.exe"}
     @{Name="Modrinth";             Type="winget"; ID="Modrinth.ModrinthApp"; Match="Modrinth*"}
     @{Name="Node.js";              Type="winget"; ID="OpenJS.NodeJS.LTS"; Match="Node.js*"}
     @{Name="OBS Studio";           Type="winget"; ID="OBSProject.OBSStudio"; Match="OBS Studio*"}
