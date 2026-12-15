@@ -18,44 +18,44 @@ if ($isAdmin) {
     Write-Host "WARNING: running as admin. Spotify's installer will fail. Re-run in a normal window." -ForegroundColor Yellow
 }
 
-# ---------- app list (order matters: GitHub CLI before Archie Launcher, Spicetify after Spotify) ----------
+# ---------- app list: Thorium and Roblox Player first, then alphabetical ----------
 # Type: winget | store | github | github-private
 $items = @(
+    @{Name="Thorium";              Type="winget"; ID="Alex313031.Thorium"; Match="Thorium*"}
+    @{Name="Roblox Player";        Type="winget"; ID="Roblox.Roblox"; Match="Roblox Player*"}
     @{Name="7-Zip";                Type="winget"; ID="7zip.7zip"; Match="7-Zip*"}
+    @{Name="Archie Launcher";      Type="github-private"; Repo="ArcherieYT/Archie_Launcher"; Asset="ArchieLauncher-Setup.exe"; Args="--silent"; Match="*Archie Launcher*"; Exe="$env:LOCALAPPDATA\Programs\ArchieLauncher\archie-launcher.exe"}
     @{Name="Epic Games Launcher";  Type="winget"; ID="EpicGames.EpicGamesLauncher"; Match="Epic Games Launcher*"}
     @{Name="Firefox";              Type="winget"; ID="Mozilla.Firefox"; Match="Mozilla Firefox*"}
     @{Name="Git";                  Type="winget"; ID="Git.Git"; Match="Git"}
     @{Name="GitHub CLI";           Type="winget"; ID="GitHub.cli"; Match="GitHub CLI*"}
-    @{Name="Archie Launcher";      Type="github-private"; Repo="ArcherieYT/Archie_Launcher"; Asset="ArchieLauncher-Setup.exe"; Args="--silent"; Match="*Archie Launcher*"; Exe="$env:LOCALAPPDATA\Programs\ArchieLauncher\archie-launcher.exe"}
+    @{Name="gravecord";            Type="github"; Repo="LoreanXavier/gravecord"; Release="nightly"; Asset="gravecord-setup.exe"; Args="--silent"; Match="*gravecord*"; Folders=@("$env:LOCALAPPDATA\Programs\gravecord")}
     @{Name="Modrinth";             Type="winget"; ID="Modrinth.ModrinthApp"; Match="Modrinth*"}
+    @{Name="MultiAlt";             Type="github"; Repo="luanmacea/MultiAlt"; Asset="*.msi"; Match="*MultiAlt*"; Folders=@("$env:LOCALAPPDATA\MultiAlt","$env:LOCALAPPDATA\Programs\MultiAlt","$env:ProgramFiles\MultiAlt")}
     @{Name="Node.js";              Type="winget"; ID="OpenJS.NodeJS.LTS"; Match="Node.js*"}
     @{Name="OBS Studio";           Type="winget"; ID="OBSProject.OBSStudio"; Match="OBS Studio*"}
     @{Name="Obsidian";             Type="winget"; ID="Obsidian.Obsidian"; Match="Obsidian*"}
+    @{Name="OP Auto Clicker";      Type="store";  ID="9N621DM2LVHQ"}
     @{Name="OpenCode";             Type="winget"; ID="Anomaly.OpenCode.Desktop"; Match="OpenCode*"}
     @{Name="Parsec";               Type="winget"; ID="Parsec.Parsec"; Match="Parsec*"}
     @{Name="PowerToys";            Type="winget"; ID="Microsoft.PowerToys"; Match="PowerToys*"}
     @{Name="Python 3.13";          Type="winget"; ID="Python.Python.3.13"; Match="Python 3.13*"}
     @{Name="Razer Synapse";        Type="winget"; ID="RazerInc.RazerInstaller.Synapse4"; Match="Razer Synapse*"}
-    @{Name="Roblox Player";        Type="winget"; ID="Roblox.Roblox"; Match="Roblox Player*"}
     @{Name="Roblox Studio";        Type="winget"; ID="Roblox.RobloxStudio"; Match="Roblox Studio*"}
     @{Name="Rustup";               Type="winget"; ID="Rustlang.Rustup"; Match="Rustup*"}
     @{Name="SharpKeys";            Type="winget"; ID="RandyRants.SharpKeys"; Match="SharpKeys*"}
-    @{Name="Spotify";              Type="winget"; ID="Spotify.Spotify"; Match="Spotify*"}
+    @{Name="Shelf";                Type="github"; Repo="ArcherieYT/shelf"; Asset="Shelf-Setup.exe"; Args="/S"; Match="*Shelf*"; Folders=@("$env:LOCALAPPDATA\Shelf")}
     @{Name="Spicetify";            Type="winget"; ID="Spicetify.Spicetify"; Exe="$env:LOCALAPPDATA\spicetify\spicetify.exe"; Cmd="spicetify"}
+    @{Name="Spotify";              Type="winget"; ID="Spotify.Spotify"; Match="Spotify*"}
     @{Name="Steam";                Type="winget"; ID="Valve.Steam"; Match="Steam"}
-    @{Name="Thorium";              Type="winget"; ID="Alex313031.Thorium"; Match="Thorium*"}
     @{Name="TranslucentTB";        Type="winget"; ID="CharlesMilette.TranslucentTB"; Match="TranslucentTB*"}
     @{Name="Ubisoft Connect";      Type="winget"; ID="Ubisoft.Connect"; Match="Ubisoft Connect*"}
     @{Name="uv";                   Type="winget"; ID="astral-sh.uv"; Match="uv"}
     @{Name="Visual Studio Code";   Type="winget"; ID="Microsoft.VisualStudioCode"; Match="Microsoft Visual Studio Code*"}
     @{Name="VLC";                  Type="winget"; ID="VideoLAN.VLC"; Match="VLC media player*"}
-    @{Name="OP Auto Clicker";      Type="store";  ID="9N621DM2LVHQ"}
     @{Name="Xbox App";             Type="store";  ID="9MV0B5HZVK9Z"; Appx="Microsoft.GamingApp"}
-    @{Name="Xbox Gaming Services"; Type="store";  ID="9MWPM2CQNLHN"; Appx="Microsoft.GamingServices"}
     @{Name="Xbox Game Bar";        Type="store";  ID="9NZKPSTSNW4P"; Appx="Microsoft.XboxGamingOverlay"}
-    @{Name="gravecord";            Type="github"; Repo="LoreanXavier/gravecord"; Release="nightly"; Asset="gravecord-setup.exe"; Args="--silent"; Match="*gravecord*"; Folders=@("$env:LOCALAPPDATA\Programs\gravecord")}
-    @{Name="MultiAlt";             Type="github"; Repo="luanmacea/MultiAlt"; Asset="*.msi"; Match="*MultiAlt*"; Folders=@("$env:LOCALAPPDATA\MultiAlt","$env:LOCALAPPDATA\Programs\MultiAlt","$env:ProgramFiles\MultiAlt")}
-    @{Name="Shelf";                Type="github"; Repo="ArcherieYT/shelf"; Asset="Shelf-Setup.exe"; Args="/S"; Match="*Shelf*"; Folders=@("$env:LOCALAPPDATA\Shelf")}
+    @{Name="Xbox Gaming Services"; Type="store";  ID="9MWPM2CQNLHN"; Appx="Microsoft.GamingServices"}
 )
 
 $success = @(); $already = @(); $failed = @(); $skipped = @(); $notes = @()
@@ -156,6 +156,11 @@ function Install-GitHubPrivate($item) {
     $dir = $null
     try {
         $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+        if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
+            Write-Host "  GitHub CLI (gh) is needed for the private download, installing it first..." -ForegroundColor Yellow
+            winget install --id GitHub.cli --exact --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
+            $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+        }
         if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw "GitHub CLI (gh) is required for private repo downloads" }
         gh auth status *> $null
         if ($LASTEXITCODE -ne 0) {
@@ -252,6 +257,7 @@ function Invoke-SpicetifySetup {
 
 # ---------- main loop ----------
 $total = $items.Count; $count = 0
+$spicetifyJustInstalled = $false
 foreach ($item in $items) {
     $count++
     Write-Progress -Activity "Installing apps" -Status "$($item.Name) ($count/$total)" -PercentComplete (($count / $total) * 100)
@@ -271,10 +277,12 @@ foreach ($item in $items) {
         else { Install-Winget $item }
     }
 
-    # Spicetify: set up on first install, or re-apply if a Spotify update wiped the patch
-    if ($item.Name -eq "Spicetify" -and ($justInstalled -or -not (Test-Path "$env:APPDATA\Spotify\Apps\xpui"))) { Invoke-SpicetifySetup }
+    if ($item.Name -eq "Spicetify" -and $justInstalled) { $spicetifyJustInstalled = $true }
 }
 Write-Progress -Activity "Installing apps" -Completed
+
+# Spicetify: set up after all apps are installed (Spotify needs to exist), or re-apply if Spotify wiped the patch
+if ($spicetifyJustInstalled -or -not (Test-Path "$env:APPDATA\Spotify\Apps\xpui")) { Invoke-SpicetifySetup }
 
 # ---------- FINAL STEP: CPU-based driver tool ----------
 Write-Host "`n[FINAL STEP] Checking CPU for driver software..." -ForegroundColor Yellow
