@@ -36,6 +36,8 @@ $items = @(
     @{Name="PowerToys";            Type="winget"; ID="Microsoft.PowerToys"; Match="PowerToys*"}
     @{Name="Python 3.13";          Type="winget"; ID="Python.Python.3.13"; Match="Python 3.13*"}
     @{Name="Razer Synapse";        Type="winget"; ID="RazerInc.RazerInstaller.Synapse4"; Match="Razer Synapse*"}
+    @{Name="Roblox Player";        Type="winget"; ID="Roblox.Roblox"; Match="Roblox Player*"}
+    @{Name="Roblox Studio";        Type="winget"; ID="Roblox.RobloxStudio"; Match="Roblox Studio*"}
     @{Name="Rustup";               Type="winget"; ID="Rustlang.Rustup"; Match="Rustup*"}
     @{Name="SharpKeys";            Type="winget"; ID="RandyRants.SharpKeys"; Match="SharpKeys*"}
     @{Name="Spotify";              Type="winget"; ID="Spotify.Spotify"; Match="Spotify*"}
