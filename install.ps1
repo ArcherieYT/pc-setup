@@ -19,9 +19,10 @@ if ($isAdmin) {
 }
 
 # ---------- app list (order matters: Spicetify after Spotify) ----------
-# Type: winget | store | github
+# Type: winget | store | github | github-private
 $items = @(
     @{Name="7-Zip";                Type="winget"; ID="7zip.7zip"; Match="7-Zip*"}
+    @{Name="Archie Launcher";      Type="github-private"; Repo="ArcherieYT/Archie_Launcher"; Asset="ArchieLauncher-Setup.exe"; Args="--silent"; Match="*Archie Launcher*"; Exe="$env:LOCALAPPDATA\Programs\ArchieLauncher\archie-launcher.exe"}
     @{Name="Epic Games Launcher";  Type="winget"; ID="EpicGames.EpicGamesLauncher"; Match="Epic Games Launcher*"}
     @{Name="Firefox";              Type="winget"; ID="Mozilla.Firefox"; Match="Mozilla Firefox*"}
     @{Name="Git";                  Type="winget"; ID="Git.Git"; Match="Git"}
@@ -88,8 +89,9 @@ function Test-ItemInstalled($item) {
             if ($item.Appx -and (Get-AppxPackage -Name $item.Appx -ErrorAction SilentlyContinue)) { return $true }
             return $false
         }
-        "github" {
+        { $_ -like "github*" } {
             if (Test-UninstallEntry $item.Match) { return $true }
+            if ($item.Exe) { return (Test-Path $item.Exe) }
             foreach ($f in $item.Folders) { if (Test-Path $f) { return $true } }
             return $false
         }
@@ -145,6 +147,56 @@ function Install-GitHub($item) {
     catch {
         Write-Host "  FAILED: $($item.Name) - $_" -ForegroundColor Red
         $script:failed += $item.Name
+    }
+}
+
+function Install-GitHubPrivate($item) {
+    $dir = $null
+    try {
+        $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+        if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw "GitHub CLI (gh) is required for private repo downloads" }
+        gh auth status *> $null
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "  Signing in to GitHub so the private repo can be downloaded..." -ForegroundColor Yellow
+            gh auth login --hostname github.com --git-protocol https --web
+            gh auth status *> $null
+            if ($LASTEXITCODE -ne 0) { throw "GitHub CLI is not signed in. Run 'gh auth login' and run the script again." }
+        }
+
+        $relPath = if ($item.Release) { "releases/tags/$($item.Release)" } else { "releases/latest" }
+        $rel = gh api "repos/$($item.Repo)/$relPath" | ConvertFrom-Json
+        $asset = $rel.assets | Where-Object { $_.name -like $item.Asset } | Select-Object -First 1
+        if (-not $asset) { throw "No asset matching $($item.Asset) in $($rel.tag_name)" }
+
+        $dir = Join-Path $env:TEMP ("gh-private-" + [guid]::NewGuid().ToString("N"))
+        New-Item -ItemType Directory -Force -Path $dir | Out-Null
+        Write-Host "  Downloading $($asset.name) ($($rel.tag_name))..."
+        gh release download $rel.tag_name --repo $item.Repo --pattern $asset.name --dir $dir --clobber
+        if ($LASTEXITCODE -ne 0) { throw "gh release download failed" }
+        $file = Join-Path $dir $asset.name
+        if (-not (Test-Path $file)) { throw "Downloaded file is missing" }
+
+        if ($asset.digest -and $asset.digest -like "sha256:*") {
+            $expected = $asset.digest.Substring(7)
+            $actual = (Get-FileHash $file -Algorithm SHA256).Hash
+            if ($actual -ne $expected) { throw "Hash mismatch, file rejected" }
+            Write-Host "  Hash verified" -ForegroundColor DarkGreen
+        } else {
+            Write-Host "  No published hash for this asset, skipping hash check" -ForegroundColor DarkYellow
+        }
+
+        if ($file -like "*.msi") { $p = Start-Process msiexec.exe -ArgumentList "/i `"$file`" /qn" -Wait -PassThru }
+        else { $p = Start-Process $file -ArgumentList $item.Args -Wait -PassThru }
+
+        if ($p.ExitCode -eq 0) { Write-Host "  SUCCESS: $($item.Name) $($rel.tag_name)" -ForegroundColor Green; $script:success += "$($item.Name) $($rel.tag_name)" }
+        else { throw "Installer exit code $($p.ExitCode)" }
+    }
+    catch {
+        Write-Host "  FAILED: $($item.Name) - $_" -ForegroundColor Red
+        $script:failed += $item.Name
+    }
+    finally {
+        if ($dir -and (Test-Path $dir)) { Remove-Item $dir -Recurse -Force -ErrorAction SilentlyContinue }
     }
 }
 
@@ -212,7 +264,9 @@ foreach ($item in $items) {
     else {
         Write-Host "  Not found, installing..."
         $justInstalled = $true
-        if ($item.Type -eq "github") { Install-GitHub $item } else { Install-Winget $item }
+        if ($item.Type -eq "github") { Install-GitHub $item }
+        elseif ($item.Type -eq "github-private") { Install-GitHubPrivate $item }
+        else { Install-Winget $item }
     }
 
     # Spicetify: set up on first install, or re-apply if a Spotify update wiped the patch
