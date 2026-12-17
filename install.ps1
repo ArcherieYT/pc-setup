@@ -24,7 +24,7 @@ $items = @(
     @{Name="Thorium";              Type="winget"; ID="Alex313031.Thorium"; Match="Thorium*"}
     @{Name="Roblox Player";        Type="winget"; ID="Roblox.Roblox"; Match="Roblox Player*"}
     @{Name="7-Zip";                Type="winget"; ID="7zip.7zip"; Match="7-Zip*"}
-    @{Name="Archie Launcher";      Type="github-private"; Repo="ArcherieYT/Archie_Launcher"; Asset="ArchieLauncher-Setup.exe"; Args="--silent"; Match="*Archie Launcher*"; Exe="$env:LOCALAPPDATA\Programs\ArchieLauncher\archie-launcher.exe"}
+    @{Name="Archie Launcher";      Type="github"; Repo="ArcherieYT/Archie_Launcher"; Asset="ArchieLauncher-Setup.exe"; Args="--silent"; Match="*Archie Launcher*"; Exe="$env:LOCALAPPDATA\Programs\ArchieLauncher\archie-launcher.exe"}
     @{Name="Epic Games Launcher";  Type="winget"; ID="EpicGames.EpicGamesLauncher"; Match="Epic Games Launcher*"}
     @{Name="Firefox";              Type="winget"; ID="Mozilla.Firefox"; Match="Mozilla Firefox*"}
     @{Name="Git";                  Type="winget"; ID="Git.Git"; Match="Git"}
