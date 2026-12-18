@@ -19,7 +19,7 @@ if ($isAdmin) {
 }
 
 # ---------- app list: Thorium, Roblox Player, gravecord and OpenCode first, then alphabetical ----------
-# Type: winget | store | github | github-private
+# Type: winget | store | github | github-private | direct
 $items = @(
     @{Name="Thorium";              Type="winget"; ID="Alex313031.Thorium"; Match="Thorium*"}
     @{Name="Roblox Player";        Type="winget"; ID="Roblox.Roblox"; Match="Roblox Player*"}
@@ -40,6 +40,7 @@ $items = @(
     @{Name="Parsec";               Type="winget"; ID="Parsec.Parsec"; Match="Parsec*"}
     @{Name="PowerToys";            Type="winget"; ID="Microsoft.PowerToys"; Match="PowerToys*"}
     @{Name="Python 3.13";          Type="winget"; ID="Python.Python.3.13"; Match="Python 3.13*"}
+    @{Name="Rapoo VT3SE Driver";   Type="direct"; Url="https://rpd.rapoo.cn/download/RapooGameDevDriverPa_Setup_1.10_20250818.exe"; Referer="https://www.rapoo.cn/"; Sha256="35D73A3ADDB2B928728C8952B0BC97A46A4591542F6BBBA4E3BF6069EF6778A1"; Args="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"; Match="RapooGameDevDriverPa*"}
     @{Name="Razer Synapse";        Type="winget"; ID="RazerInc.RazerInstaller.Synapse4"; Match="Razer Synapse*"}
     @{Name="Roblox Studio";        Type="winget"; ID="Roblox.RobloxStudio"; Match="Roblox Studio*"}
     @{Name="Rustup";               Type="winget"; ID="Rustlang.Rustup"; Match="Rustup*"}
@@ -91,7 +92,7 @@ function Test-ItemInstalled($item) {
             if ($item.Appx -and (Get-AppxPackage -Name $item.Appx -ErrorAction SilentlyContinue)) { return $true }
             return $false
         }
-        { $_ -like "github*" } {
+        { $_ -like "github*" -or $_ -eq "direct" } {
             if (Test-UninstallEntry $item.Match) { return $true }
             if ($item.Exe) { return (Test-Path $item.Exe) }
             foreach ($f in $item.Folders) { if (Test-Path $f) { return $true } }
@@ -144,6 +145,28 @@ function Install-GitHub($item) {
         else { $p = Start-Process $file -ArgumentList $item.Args -Wait -PassThru }
 
         if ($p.ExitCode -eq 0) { Write-Host "  SUCCESS: $($item.Name) $($rel.tag_name)" -ForegroundColor Green; $script:success += "$($item.Name) $($rel.tag_name)" }
+        else { throw "Installer exit code $($p.ExitCode)" }
+    }
+    catch {
+        Write-Host "  FAILED: $($item.Name) - $_" -ForegroundColor Red
+        $script:failed += $item.Name
+    }
+}
+
+function Install-Direct($item) {
+    try {
+        $file = Join-Path $env:TEMP ([IO.Path]::GetFileName(([Uri]$item.Url).AbsolutePath))
+        Write-Host "  Downloading $([IO.Path]::GetFileName($file))..."
+        Invoke-WebRequest $item.Url -OutFile $file -UseBasicParsing -Headers @{ Referer = $item.Referer }
+
+        $actual = (Get-FileHash $file -Algorithm SHA256).Hash
+        if ($actual -ne $item.Sha256) { Remove-Item $file -Force; throw "Hash mismatch, file deleted" }
+        Write-Host "  Hash verified" -ForegroundColor DarkGreen
+
+        if ($file -like "*.msi") { $p = Start-Process msiexec.exe -ArgumentList "/i `"$file`" /qn" -Wait -PassThru }
+        else { $p = Start-Process $file -ArgumentList $item.Args -Wait -PassThru }
+
+        if ($p.ExitCode -eq 0) { Write-Host "  SUCCESS: $($item.Name)" -ForegroundColor Green; $script:success += $item.Name }
         else { throw "Installer exit code $($p.ExitCode)" }
     }
     catch {
@@ -274,6 +297,7 @@ foreach ($item in $items) {
         $justInstalled = $true
         if ($item.Type -eq "github") { Install-GitHub $item }
         elseif ($item.Type -eq "github-private") { Install-GitHubPrivate $item }
+        elseif ($item.Type -eq "direct") { Install-Direct $item }
         else { Install-Winget $item }
     }
 
