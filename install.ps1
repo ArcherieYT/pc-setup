@@ -18,25 +18,25 @@ if ($isAdmin) {
     Write-Host "WARNING: running as admin. Spotify's installer will fail. Re-run in a normal window." -ForegroundColor Yellow
 }
 
-# ---------- app list: Thorium and Roblox Player first, then alphabetical ----------
+# ---------- app list: Thorium, Roblox Player, gravecord and OpenCode first, then alphabetical ----------
 # Type: winget | store | github | github-private
 $items = @(
     @{Name="Thorium";              Type="winget"; ID="Alex313031.Thorium"; Match="Thorium*"}
     @{Name="Roblox Player";        Type="winget"; ID="Roblox.Roblox"; Match="Roblox Player*"}
+    @{Name="gravecord";            Type="github"; Repo="LoreanXavier/gravecord"; Release="nightly"; Asset="gravecord-setup.exe"; Args="--silent"; Match="*gravecord*"; Folders=@("$env:LOCALAPPDATA\Programs\gravecord")}
+    @{Name="OpenCode";             Type="winget"; ID="Anomaly.OpenCode.Desktop"; Match="OpenCode*"}
     @{Name="7-Zip";                Type="winget"; ID="7zip.7zip"; Match="7-Zip*"}
     @{Name="Archie Launcher";      Type="github"; Repo="ArcherieYT/Archie_Launcher"; Asset="archielauncher-setup-*.exe"; Args="--silent"; Match="*Archie Launcher*"; Exe="$env:LOCALAPPDATA\Programs\ArchieLauncher\archie-launcher.exe"}
     @{Name="Epic Games Launcher";  Type="winget"; ID="EpicGames.EpicGamesLauncher"; Match="Epic Games Launcher*"}
     @{Name="Firefox";              Type="winget"; ID="Mozilla.Firefox"; Match="Mozilla Firefox*"}
     @{Name="Git";                  Type="winget"; ID="Git.Git"; Match="Git"}
     @{Name="GitHub CLI";           Type="winget"; ID="GitHub.cli"; Match="GitHub CLI*"}
-    @{Name="gravecord";            Type="github"; Repo="LoreanXavier/gravecord"; Release="nightly"; Asset="gravecord-setup.exe"; Args="--silent"; Match="*gravecord*"; Folders=@("$env:LOCALAPPDATA\Programs\gravecord")}
     @{Name="Modrinth";             Type="winget"; ID="Modrinth.ModrinthApp"; Match="Modrinth*"}
     @{Name="MultiAlt";             Type="github"; Repo="luanmacea/MultiAlt"; Asset="*.msi"; Match="*MultiAlt*"; Folders=@("$env:LOCALAPPDATA\MultiAlt","$env:LOCALAPPDATA\Programs\MultiAlt","$env:ProgramFiles\MultiAlt")}
     @{Name="Node.js";              Type="winget"; ID="OpenJS.NodeJS.LTS"; Match="Node.js*"}
     @{Name="OBS Studio";           Type="winget"; ID="OBSProject.OBSStudio"; Match="OBS Studio*"}
     @{Name="Obsidian";             Type="winget"; ID="Obsidian.Obsidian"; Match="Obsidian*"}
     @{Name="OP Auto Clicker";      Type="store";  ID="9N621DM2LVHQ"}
-    @{Name="OpenCode";             Type="winget"; ID="Anomaly.OpenCode.Desktop"; Match="OpenCode*"}
     @{Name="Parsec";               Type="winget"; ID="Parsec.Parsec"; Match="Parsec*"}
     @{Name="PowerToys";            Type="winget"; ID="Microsoft.PowerToys"; Match="PowerToys*"}
     @{Name="Python 3.13";          Type="winget"; ID="Python.Python.3.13"; Match="Python 3.13*"}
